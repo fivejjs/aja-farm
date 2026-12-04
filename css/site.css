@@ -351,10 +351,6 @@ strong { font-weight: 700; }
 .farmer-card h3 { margin-bottom: .3rem; }
 .farmer-card p { font-size: 1rem; margin: 0; }
 
-/* the whole cast, as one taped board under the farmer cards */
-.mascot-board img { display: block; width: 100%; height: auto; }
-.mascot-board figcaption { font-size: 1.5rem; }
-
 /* the pair pose closes the page, next to the contact details */
 .contact-pair {
   display: block;
