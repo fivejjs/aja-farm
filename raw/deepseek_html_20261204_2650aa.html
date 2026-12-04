@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AJA Farm | Booligal</title>
+    <style>
+        /* CSS Reset and Variables */
+        :root {
+            --primary-green: #4CAF50;
+            --dark-green: #2E7D32;
+            --light-green: #E8F5E9;
+            --earth-brown: #5D4037;
+            --text-main: #333333;
+            --bg-color: #F9FBE7;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: var(--dark-green);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav h1 {
+            font-size: 1.5rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--light-green);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(46, 125, 50, 0.8), rgba(46, 125, 50, 0.8)), url('placeholder-river.jpg') center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* General Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            margin-bottom: 60px;
+        }
+
+        h2.section-title {
+            color: var(--dark-green);
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--primary-green);
+            display: inline-block;
+            padding-bottom: 5px;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Grid Layouts */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--primary-green);
+        }
+
+        .card h3 {
+            color: var(--earth-brown);
+            margin-bottom: 15px;
+        }
+
+        /* Specific Sections */
+        .farmers-card {
+            text-align: center;
+        }
+
+        .farmers-card h4 {
+            color: var(--primary-green);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .crop-info {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .crop-info ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .crop-info li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .crop-info li::before {
+            content: "🌱";
+            position: absolute;
+            left: 0;
+        }
+
+        /* Financial Table */
+        .table-container {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--dark-green);
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .category-header {
+            background-color: var(--light-green) !important;
+            font-weight: bold;
+            color: var(--dark-green);
+        }
+
+        .total-row {
+            font-weight: bold;
+            background-color: #e0e0e0 !important;
+        }
+
+        .profit-negative {
+            color: red;
+        }
+
+        .profit-positive {
+            color: green;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--earth-brown);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>AJA Farm</h1>
+        <ul>
+            <li><a href="#about">Our Farmers</a></li>
+            <li><a href="#land">Our Land</a></li>
+            <li><a href="#crop">Our Crop</a></li>
+            <li><a href="#sustainability">Sustainability</a></li>
+            <li><a href="#financials">Financials</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <h2>Welcome to AJA Farm</h2>
+        <p>Hi! Welcome to our farm in Booligal. We grow magnificent barley with sustainable practices and an amazing irrigation system.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Our Farmers Section -->
+        <section id="about">
+            <h2 class="section-title">Our Farmers</h2>
+            <p style="text-align: center; margin-bottom: 30px;">We have three highly trained farmers with plenty of experience: <strong>Alison, Josie, and Amilia.</strong></p>
+            
+            <div class="grid-3">
+                <div class="card farmers-card">
+                    <h3>Alison</h3>
+                    <p>Manages the pipes and valves of the irrigation system. She uses soil sensors to make sure that the crops receive enough water.</p>
+                </div>
+                <div class="card farmers-card">
+                    <h3>Josie</h3>
+                    <p>Manages the crops. She is in charge of the fertiliser and the compost bin, making sure the compost is healthy. She also helps with seed distribution.</p>
+                </div>
+                <div class="card farmers-card">
+                    <h3>Amilia</h3>
+                    <p>Manages the harvesting of crops. She harvests with every harvesting season along with managing the tractors and repairs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Land & Crop -->
+        <section id="land">
+            <h2 class="section-title">Our Land Choice: Booligal</h2>
+            <div class="grid-3">
+                <div class="crop-info" style="grid-column: span 1;">
+                    <h3>Location</h3>
+                    <p>We have chosen <strong>Booligal</strong> farm land area. We chose it because Booligal is on the banks of the <strong>Lachlan River</strong>. It is located outside the city which offers serene landscapes and barely any noise which is perfect for growing our crops. By being in Booligal we have direct access to fresh water which is not costly.</p>
+                </div>
+
+                <div class="crop-info" id="crop" style="grid-column: span 2;">
+                    <h3>Our Crop: Barley</h3>
+                    <p>We chose barley because it is a major cereal of the wheat family. Here is why it thrives here:</p>
+                    <ul>
+                        <li>It is a semi-arid crop so it does not require too much water.</li>
+                        <li>It grows pretty fast—about 90 to 120 days to grow to full size.</li>
+                        <li>We offer quality barley and manage our soil layers carefully.</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><em>Soil Management:</em> We use holes to let fresh soil in. The fertiliser is first bought, then we make our own with food scraps to enrich the dry soil.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Irrigation & Sustainability -->
+        <section id="sustainability">
+            <h2 class="section-title">Irrigation & Sustainability</h2>
+            
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Centre Pivot Irrigation</h3>
+                    <p>We chose centre pivot irrigation because it can cover most of the area of the farm since barley is tightly placed together. The giant sprinkles water over the plants with tiny water droplets. The supply line is connected to the water tank which is connected to both the dam and the river.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Solar Panels</h3>
+                    <p>We use solar panels to generate electricity by using natural sunlight. It is sustainable because we use natural light instead of artificial light which is harmful for the environment.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Dams</h3>
+                    <p>We use rain water collected from the dam to water our crops. It is our second water source. By having a dam we could use less water from the river which keeps the wildlife healthy.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Compost</h3>
+                    <p>Instead of throwing away scraps like banana peels, we turn them into healthy soil for our crop. It prevents us from throwing away scraps which is wasteful.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financials Section -->
+        <section id="financials">
+            <h2 class="section-title">Profit and Loss Statement</h2>
+            <p style="text-align: center; margin-bottom: 20px;">AJA Company / Farm - Projected Financials (2026 - 2029)</p>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Needed</th>
+                            <th>Quantity</th>
+                            <th>Cost per unit</th>
+                            <th>Cost</th>
+                            <th>2026</th>
+                            <th>2027</th>
+                            <th>2028</th>
+                            <th>2029</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Site Prep -->
+                        <tr class="category-header"><td colspan="8">Site Prep</td></tr>
+                        <tr><td>Seeds</td><td>12,000,000</td><td>$0.03</td><td>$360,000.00</td><td>$360,000</td><td>$360,000</td><td>$360,000</td><td>$360,000</td></tr>
+                        <tr><td>Fertiliser</td><td>400</td><td>$5</td><td>$2,000.00</td><td>$2,000</td><td>$2,000</td><td>$2,000</td><td>$2,000</td></tr>
+                        <tr><td>Forestry Mulch</td><td>10,000.00</td><td>$60</td><td>$599,500.00</td><td>$599,500</td><td>$599,500</td><td>$599,500</td><td>$599,500</td></tr>
+                        <tr><td>Grain drill</td><td>1</td><td>$4,188.10</td><td>$4,188.10</td><td>$4,188.10</td><td>0</td><td>0</td><td>0</td></tr>
+                        
+                        <!-- Equipment -->
+                        <tr class="category-header"><td colspan="8">Type of equipment</td></tr>
+                        <tr><td>Harvester</td><td>1</td><td></td><td>$43,317.86</td><td>$43,317.86</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Cultivator</td><td>1</td><td></td><td>$3,652.00</td><td>$3,652</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Tractor</td><td>1</td><td></td><td>$39,763.00</td><td>$39,763</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Compost Bin - 200L</td><td>1</td><td></td><td>$229.00</td><td>$299</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Tow Behind Seed spreader - 160L</td><td>1</td><td></td><td>$749.00</td><td>$749</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Centre Pivot Irrigation</td><td>1</td><td></td><td>$50,191.55</td><td>$50,191.55</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Water pump</td><td>1</td><td></td><td>$3,001.56</td><td>$3,001.56</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Fences</td><td>500</td><td>$90.51</td><td>$45,255.00</td><td>$45,255</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Gates</td><td>3</td><td>$88</td><td>$264.00</td><td>$264</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Solar Panels</td><td>60</td><td>$22,000</td><td>$1,320,000.00</td><td>$1,320,000</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Water storage tank</td><td>1</td><td>$22,000</td><td>$22,000.00</td><td>$22,000</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Soil moisture sensors</td><td>3</td><td>$1,299</td><td>$3,897.00</td><td>$3,897</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Shed</td><td>1</td><td>$20,000</td><td>$20,000.00</td><td>$20,000</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Water pipes (90mm in diameter)</td><td>3</td><td>$100</td><td>$300.00</td><td>$300</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Valves</td><td>25</td><td>$1.50</td><td>$37.50</td><td>$37.50</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>Filters</td><td>6</td><td>$1,880</td><td>$11,280.00</td><td>$11,280</td><td>0</td><td>0</td><td>0</td></tr>
+
+                        <!-- Labour -->
+                        <tr class="category-header"><td colspan="8">Labour</td></tr>
+                        <tr><td>International Labourer</td><td>60</td><td>$132.20</td><td>$7,932.00</td><td>$7,932</td><td>$7,932</td><td>$7,932</td><td>$7,932</td></tr>
+                        <tr><td>International Labourer</td><td>20</td><td>$132.20</td><td>$2,644.00</td><td>$2,644</td><td>$2,644</td><td>$2,644</td><td>$2,644</td></tr>
+
+                        <!-- Water -->
+                        <tr class="category-header"><td colspan="8">Water</td></tr>
+                        <tr><td>River water</td><td>4</td><td>$400</td><td>$1,600.00</td><td>$1,600</td><td>$1,600</td><td>$1,600</td><td>$1,600</td></tr>
+                        <tr><td>Dam water</td><td>4</td><td>$270</td><td>$1,080.00</td><td>$1,080</td><td>$1,080</td><td>$1,080</td><td>$1,080</td></tr>
+                        <tr><td>Water access license</td><td>1</td><td>$960</td><td>$960.00</td><td>$960</td><td>$960</td><td>$960</td><td>$960</td></tr>
+                        <tr><td>New pump approval</td><td>1</td><td>$3,001.56</td><td>$3,001.56</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                        <tr><td>New dam approval</td><td>1</td><td>$6,605.85</td><td>$6,605.85</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+
+                        <!-- Tax -->
+                        <tr class="category-header"><td colspan="8">Tax</td></tr>
+                        <tr><td>Tax</td><td>1</td><td>$40,000</td><td>$40,000.00</td><td>$40,000</td><td>$40,000</td><td>$40,000</td><td>$40,000</td></tr>
+
+                        <!-- Totals -->
+                        <tr class="total-row">
+                            <td colspan="4">TOTAL OUTGOINGS</td>
+                            <td>$2,583,911.57</td>
+                            <td>$1,015,716</td>
+                            <td>$1,015,716</td>
+                            <td>$1,015,716</td>
+                        </tr>
+                        <tr class="total-row" style="background-color: #dcedc8;">
+                            <td colspan="4">TOTAL INCOME</td>
+                            <td>$1,040,000</td>
+                            <td>$1,040,000</td>
+                            <td>$1,040,000</td>
+                            <td>$1,040,000</td>
+                        </tr>
+                        <tr class="total-row">
+                            <td colspan="4">PROFITS</td>
+                            <td class="profit-negative">-$1,543,911.57</td>
+                            <td class="profit-positive">$24,284</td>
+                            <td class="profit-positive">$24,284</td>
+                            <td class="profit-positive">$24,284</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="font-size: 0.9rem; margin-top: 15px; color: #666; text-align: center;">*Note: Initial investment shows a loss in year one, with a projected steady profit of $24,284 in subsequent years.</p>
+        </section>
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer>
+        <h2>Contact Us!</h2>
+        <p>We offer quality barley.</p>
+        <p style="font-size: 1.5rem; font-weight: bold; margin: 15px 0;">📞 0407808664</p>
+        <p><strong>AJA Farm</strong> - Booligal, NSW</p>
+        <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">&copy; 2026 AJA Company / Farm. Created by Alison, Josie, and Amilia.</p>
+    </footer>
+
+</body>
+</html>
