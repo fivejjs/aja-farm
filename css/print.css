@@ -195,7 +195,9 @@
   }
   .farmer-card h3 { font-size: 11pt; margin-bottom: 0; }
   .farmer-card p { font-size: 7.8pt; margin: 0; }
-  .mascot-pair { display: none; }
+  .mascot-pair,
+  .mascot-board,
+  .contact-pair { display: none; }
 
   /* ---- panel 2: land, crop, irrigation ------------------------------- */
   .split { display: block; }

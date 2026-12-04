@@ -351,10 +351,22 @@ strong { font-weight: 700; }
 .farmer-card h3 { margin-bottom: .3rem; }
 .farmer-card p { font-size: 1rem; margin: 0; }
 
-.mascot-pair {
+/* the whole cast, as one taped board under the farmer cards */
+/* .polaroid sets margin: 0 later in this file, so the board needs to be more
+   specific to stay centred under the farmer cards */
+figure.polaroid.mascot-board {
+  max-width: 560px;
+  margin: 1.9rem auto .5rem;
+  transform: rotate(-.6deg);
+}
+.mascot-board img { display: block; width: 100%; height: auto; }
+.mascot-board figcaption { font-size: 1.5rem; }
+
+/* the pair pose closes the page, next to the contact details */
+.contact-pair {
   display: block;
-  width: min(320px, 60%);
-  margin: 1.6rem auto 0;
+  width: min(210px, 55%);
+  margin: 1.4rem auto 0;
 }
 
 /* -------------------------------------------------------------------------
@@ -671,7 +683,7 @@ tfoot .profit-row td { background: var(--pink-soft); }
   .facts > div { grid-template-columns: 1fr; }
   .figure-illustration { float: none; width: min(200px, 60%); margin: 1rem auto; }
   .mascot-growth { width: min(90px, 30%); }
-  .mascot-pair { width: min(240px, 70%); }
+  .mascot-board { max-width: none; }
   .qr-slot { max-width: none; }
   .topbar { position: static; }
   .topbar nav { margin-left: 0; width: 100%; }
