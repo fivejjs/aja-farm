@@ -1,0 +1,278 @@
+/* =========================================================================
+   AJA Farm — the brochure.
+
+   Printing this page gives ONE A4 landscape sheet, folded in three:
+
+     panel 1 (left)    the cover, and the three farmers
+     panel 2 (middle)  the land, the crop, the irrigation
+     panel 3 (right)   what we learned, and how to reach us
+
+   Nothing is duplicated here. Each section in index.html sits inside the
+   .panel it belongs to, so this file only decides how a panel becomes a
+   column and what a paper page can afford to drop.
+
+   Two things make or break the sheet:
+     · browsers do not print background colours by default, so the page asks
+       for exact colour and the site tells the reader to switch
+       "Background graphics" on
+     · a panel must never spill onto a second sheet. The brochure is an
+       excerpt, not the website: detail that only pays off on screen
+       (glossary boxes, item-by-item lists, the little map, the gallery,
+       the money table) is dropped deliberately.
+   ========================================================================= */
+
+@media print {
+
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html,
+  body {
+    width: 297mm;
+    height: 210mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #FBF6EA;
+    background-image: none;
+    color: #3E2A20;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 8pt;
+    line-height: 1.32;
+  }
+
+  /* ---- screen-only furniture ---------------------------------------- */
+  .noprint,
+  .topbar,
+  .footer,
+  .skip-link,
+  .print-hint,
+  .actions,
+  .notice,
+  [data-panel="skip"] {
+    display: none !important;
+  }
+
+  /* ---- three panels, one column each ---------------------------------
+     Flex, so each panel fills on its own. A grid would share row heights
+     between panels and inflate the sheet; multicol invents extra columns
+     the moment one panel overflows.
+     -------------------------------------------------------------------- */
+  main {
+    display: flex;
+    align-items: flex-start;
+    width: 297mm;
+    height: 210mm;
+  }
+
+  .panel {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 33.3333%;
+  }
+
+  .section {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 7mm 5.5mm;
+    border: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .section + .section { padding-top: 0; }
+
+  /* ---- type ---------------------------------------------------------- */
+  h1 { font-size: 22pt; margin-bottom: 1mm; text-shadow: none; }
+  h2 { font-size: 15pt; margin-bottom: 1.5mm; }
+  h3 { font-size: 11pt; margin-bottom: 1mm; }
+
+  p, li, dd, dt { font-size: 8.2pt; }
+  p { margin-bottom: 1.5mm; }
+  ul, ol { margin-bottom: 1.5mm; padding-left: 4mm; }
+  li { margin-bottom: .8mm; }
+
+  .lede { font-size: 9.5pt; max-width: none; }
+  .lead-in { font-size: 9pt; }
+  .byline { font-size: 11pt; margin-bottom: 2mm; }
+  .aside { display: none; }
+  .small, .muted { font-size: 7pt; }
+
+  .tag {
+    font-size: 10pt;
+    border-width: 1.4pt;
+    box-shadow: none;
+    background: #FFFDF7;
+  }
+  .tag-loc { background: #D9EEF1; }
+  .tag-crop { background: #F7E3B4; }
+  .kicker { margin-bottom: 1.5mm; gap: 1.5mm; }
+
+  .school-note {
+    font-size: 7.6pt;
+    padding: 1.6mm 2.4mm;
+    border-width: 1.2pt;
+    background: #FFFDF7;
+    max-width: none;
+  }
+
+  /* ---- panel 1: cover ------------------------------------------------ */
+  .hero { padding-top: 3mm; }
+  .hero-grid { display: block; }
+
+  .hero-art {
+    float: right;
+    width: 19mm;
+    margin: 0 0 1.5mm 3mm;
+  }
+  .mascot-hello { width: 19mm; }
+  .bubble { display: none; }
+
+  .qr-slot {
+    display: block;
+    clear: both;
+    margin-top: 4mm;
+    padding-top: 3mm;
+    border-top: 1pt dashed rgba(111, 83, 65, .5);
+    text-align: left;
+  }
+  .qr-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 19mm;
+    height: 19mm;
+    border: 1.2pt dashed #6F5341;
+    border-radius: 2mm;
+    font-size: 7.5pt;
+    letter-spacing: .12em;
+    color: #6F5341;
+    background: #FFFFFF;
+  }
+  .qr-slot figcaption {
+    display: block;
+    margin-top: 2mm;
+    font-size: 7pt;
+    color: #6F5341;
+    line-height: 1.3;
+  }
+  .qr-label,
+  .qr-url { display: block; }
+  .qr-label { font-weight: 700; }
+
+  /* ---- panel 1: farmers ---------------------------------------------- */
+  .farmer-grid {
+    display: block;
+    margin: 2mm 0 0;
+  }
+  .farmer-card,
+  .farmer-card:nth-child(n) {
+    display: grid;
+    grid-template-columns: 11mm 1fr;
+    column-gap: 2.5mm;
+    align-items: start;
+    transform: none;
+    padding: 1.1mm 0;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-top: 1pt dashed rgba(111, 83, 65, .35);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .mascot-card {
+    grid-row: 1 / span 2;
+    width: 11mm;
+    max-width: 11mm;
+    margin: 0;
+  }
+  .farmer-card h3 { font-size: 11pt; margin-bottom: 0; }
+  .farmer-card p { font-size: 7.8pt; margin: 0; }
+  .mascot-pair { display: none; }
+
+  /* ---- panel 2: land, crop, irrigation ------------------------------- */
+  .split { display: block; }
+  .split-art { display: none; }
+
+  .narrator-section {
+    display: block;
+    overflow: visible;
+  }
+  .narrator { display: none; }
+  .mascot-narrator {
+    float: right;
+    width: 13mm;
+    max-width: 13mm;
+    margin: 0 0 1mm 3mm;
+    transform: none;
+  }
+  .narrator-line { font-size: 9pt; margin-bottom: 1mm; }
+  .narrator-line .who { color: #C9603F; }
+
+  .ticks { padding-left: 0; }
+  .ticks li { padding-left: 4mm; font-size: 8.2pt; }
+
+  .diagram {
+    margin: 1.5mm 0;
+    padding: 1.5mm;
+    border-width: 1pt;
+    border-radius: 2mm;
+    background: #FFFDF7;
+  }
+  .diagram svg { max-height: 24mm; }
+  .diagram figcaption,
+  .mini-map figcaption { font-size: 7.5pt; padding-top: .8mm; }
+
+  /* one diagram per panel is enough on paper */
+  #crop .diagram { display: none; }
+  .figure-illustration { display: none; }
+  .mascot-growth { display: none; }
+
+  /* ---- detail that stays on screen ----------------------------------- */
+  .facts,
+  .explain,
+  .card-grid,
+  .table-wrap,
+  .gallery,
+  .section-head img {
+    display: none !important;
+  }
+
+  /* ---- panel 3: learned + contact ------------------------------------ */
+  .card::before { display: none; }
+  .card {
+    box-shadow: none;
+    border-width: 1pt;
+    padding: 2.5mm;
+    border-radius: 2.5mm;
+    background: #FFFDF7;
+  }
+  .learned { max-width: none; }
+  .learned ol { padding-left: 4mm; }
+  .learned li { margin-bottom: 1.2mm; font-size: 7.8pt; }
+
+  .contact-grid {
+    display: block;
+    padding: 2.5mm;
+    border-width: 1pt;
+    margin-top: 1.5mm;
+  }
+  .contact-grid p { margin-bottom: 1mm; }
+  .phone { font-size: 16pt; }
+  .place { font-size: 10pt; }
+  .credits { font-size: 7pt; }
+
+  /* links keep their words, not their underlines */
+  a { color: inherit; text-decoration: none; }
+}
