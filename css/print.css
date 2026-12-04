@@ -196,7 +196,6 @@
   .farmer-card h3 { font-size: 11pt; margin-bottom: 0; }
   .farmer-card p { font-size: 7.8pt; margin: 0; }
   .mascot-pair,
-  .mascot-board,
   .contact-pair { display: none; }
 
   /* ---- panel 2: land, crop, irrigation ------------------------------- */
@@ -232,10 +231,13 @@
   .diagram figcaption,
   .mini-map figcaption { font-size: 7.5pt; padding-top: .8mm; }
 
-  /* one diagram per panel is enough on paper */
+  /* one diagram per panel is enough on paper, and it has to be the compact
+     schematic: the rich illustration's labels would go to about one millimetre */
   #crop .diagram { display: none; }
   .figure-illustration { display: none; }
   .mascot-growth { display: none; }
+  .irrigation-illustration { display: none; }
+  .print-only { display: block; }
 
   /* ---- detail that stays on screen ----------------------------------- */
   .facts,

@@ -352,13 +352,6 @@ strong { font-weight: 700; }
 .farmer-card p { font-size: 1rem; margin: 0; }
 
 /* the whole cast, as one taped board under the farmer cards */
-/* .polaroid sets margin: 0 later in this file, so the board needs to be more
-   specific to stay centred under the farmer cards */
-figure.polaroid.mascot-board {
-  max-width: 560px;
-  margin: 1.9rem auto .5rem;
-  transform: rotate(-.6deg);
-}
 .mascot-board img { display: block; width: 100%; height: auto; }
 .mascot-board figcaption { font-size: 1.5rem; }
 
@@ -492,6 +485,37 @@ figure.polaroid.mascot-board {
   text-align: center;
   padding-top: .4rem;
 }
+
+/* -------------------------------------------------------------------------
+   Posters: an illustrated sheet mounted on a colour from the drawing itself
+   ------------------------------------------------------------------------- */
+.poster {
+  margin: 1.9rem 0 .5rem;
+  padding: .8rem .8rem .2rem;
+  background: var(--teal-soft);
+  border: 2.5px solid rgba(62, 42, 32, .16);
+  border-radius: 18px 24px 16px 22px;
+  box-shadow: var(--shadow-card);
+  transform: rotate(-.4deg);
+}
+.poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+}
+.poster figcaption {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.12;
+  color: var(--ink-soft);
+  text-align: center;
+  padding: .65rem .3rem .7rem;
+}
+
+/* the compact schematic stays in the printed brochure; on screen the rich
+   illustration carries the same idea, so the schematic is not shown twice */
+.print-only { display: none; }
 
 /* land split */
 .split {
@@ -683,7 +707,7 @@ tfoot .profit-row td { background: var(--pink-soft); }
   .facts > div { grid-template-columns: 1fr; }
   .figure-illustration { float: none; width: min(200px, 60%); margin: 1rem auto; }
   .mascot-growth { width: min(90px, 30%); }
-  .mascot-board { max-width: none; }
+  .poster { margin-inline: 0; }
   .qr-slot { max-width: none; }
   .topbar { position: static; }
   .topbar nav { margin-left: 0; width: 100%; }

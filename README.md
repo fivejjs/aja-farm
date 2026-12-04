@@ -33,7 +33,7 @@ then open `http://localhost:8000/`.
 | `css/print.css` | How the printed brochure lays out. |
 | `js/site.js` | Builds the money table and puts the right mascot in the right place. |
 | `assets/mascots/` | The nine mascot poses, cut out of the two generated sheets. |
-| `assets/photos/` | Four photographs: the three pages of original paper work, and one harvester in a barley crop for the harvest section. |
+| `assets/photos/` | Five images: the three photographs of the original paper work, one harvester in a barley crop, and one illustrated diagram of the irrigation system. |
 | `assets/doodles/` | The little drawings: sparkle, leaf, droplet, flower, wheat, arrow, wave. |
 | `assets/fonts/` | Caveat (the handwriting), SIL Open Font License. |
 | `raw/source/` | The untouched originals: the three photographs and the two generated mascot sheets. Not used by the page — kept so the slices can be re-cut. |
