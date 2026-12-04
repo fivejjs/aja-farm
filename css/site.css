@@ -586,6 +586,14 @@ tfoot .profit-row td { background: var(--pink-soft); }
 .polaroid:nth-child(2) { transform: rotate(1deg); }
 .polaroid:nth-child(3) { transform: rotate(-.8deg); }
 .polaroid img { display: block; width: 100%; border-radius: 3px; }
+/* a single photo inside a narrator section keeps the polaroid frame,
+   but sits at reading width rather than stretching the column */
+.harvest-photo {
+  max-width: 430px;
+  margin: 1.7rem auto .4rem;
+  transform: rotate(-.8deg);
+}
+
 .polaroid figcaption {
   font-family: var(--font-hand);
   font-size: 1.5rem;
