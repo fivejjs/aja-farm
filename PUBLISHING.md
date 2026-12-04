@@ -48,28 +48,25 @@ every brochure already printed.
 
 ---
 
-## Adding the QR code
+## The QR code
 
-The page ships with a **placeholder** — a dashed box with "QR" in it, and the
-line "aja-farm website" underneath. Both must be replaced before printing.
+The code is already in place, on the brochure cover and at the top of the page:
+`assets/qr.svg`, pointing at `https://fivejjs.github.io/aja-farm/`.
 
-1. Generate the code from the confirmed URL at 20 mm or larger, black modules
-   on white, with a quiet zone of at least four modules.
-2. Save it as `assets/qr.svg`.
-3. In `index.html`, inside `<figure class="qr-slot">`, replace:
+- 29 modules plus a four-module quiet zone, filled dark modules on white.
+- Printed at 24 mm square, which is about 0.6 mm per module.
+- Verified by decoding the rendered page, and by decoding a 200 dpi raster of
+  the printed sheet: both return the exact address.
 
-   ```html
-   <div class="qr-box" aria-hidden="true"><span>QR</span></div>
-   ```
+If the address ever changes, regenerate the file rather than hand-editing it.
+Keep the modules **filled** (a stroked path, the kind some generators emit with
+`stroke=` on the module path, fuzzes at small sizes) and keep the quiet zone.
+Then prove it before printing:
 
-   with:
-
-   ```html
-   <img class="qr-box" src="assets/qr.svg" alt="QR code linking to the AJA Farm page">
-   ```
-
-4. Replace the placeholder line `<span class="qr-url">aja-farm website</span>`
-   with the real address, e.g. `<span class="qr-url">alison.github.io/aja-farm</span>`.
+```bash
+python3 -m pip install --target /tmp/pylibs zxing-cpp pillow
+PYTHONPATH=/tmp/pylibs python3 -c "import zxingcpp; from PIL import Image; print([r.text for r in zxingcpp.read_barcodes(Image.open('sheet.png'))])"
+```
 
 Rules for the code itself, because small mistakes make it unreadable:
 
