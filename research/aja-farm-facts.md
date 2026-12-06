@@ -215,10 +215,13 @@ ML/ha.
 ## 7. Irrigation: centre pivot
 
 - A standard pivot covers **about 50 ha** (a 400 m radius circle is 50.3 ha).
-  **Precision pivots reach 85–95% application efficiency against 35–60%
-  (average 45%) for furrow.** — USDA-ARS, *Irrigation Technologies
-  Comparisons* —
+  **Pivots reach 80–95% application efficiency, averaging about 90%, against
+  35–60% (average 45%) for furrow.** — USDA-ARS, *Irrigation Technologies
+  Comparisons* (Table 1) —
   https://www.ars.usda.gov/ARSUserFiles/21563/Irrigation%20Technologies%20Comparisons.pdf
+  - *Corrected 2026-12-06.* This bullet used to say “precision pivots reach
+    85–95%”. The table says **80–95%, average 90**; 85–95% is not in it. The
+    page now carries the table's figures. See §11.
 - Pivots on very heavy Riverina clays (transitional red-brown earths and
   non-self-mulching clays) cause "serious infiltration and tracking problems";
   sodic subsoils raise salinity risk under irrigation. — *Managing Irrigated
@@ -296,6 +299,30 @@ would earn about **$310,000**, not $1,000,000.
     2026–27.
 12. Australia grew **13.3 Mt** of barley in 2024–25 and sells to **20+**
     countries.
+
+## 11. Centre pivots and the barley comparison
+
+The page's “Why barley, and not the other crops” and “The other half: what a
+pivot does badly” cards, and the coral claim about salt, carry numbers this
+file does not hold. They live in a companion file, kept to the same rules:
+
+- **`research/centre-pivot-irrigation-evidence.md`** — pivot application
+efficiency, wind and evaporation loss, runoff on heavy clay, the 13.7 ha the
+  circle cannot reach, 2005 Australian pivot capital and running costs, the
+  Ogallala decline, GRDC water-use-efficiency benchmarks for barley against
+  wheat and canola, salt thresholds in dS/m, waterlogging and acid-soil
+  limits, malt specifications, and the water demand of rice and lucerne.
+
+Three things that file settles for this one:
+
+1. **The 85–95% efficiency figure was wrong** and is corrected in §7. The
+   USDA-ARS table reads 80–95%, average 90.
+2. **Barley is the crop that likes waterlogging least.** GRDC: do not grow it
+   where the soil stays waterlogged more than two weeks. The pivot is the
+   reason barley is possible on grey clay, not a bonus on top of it.
+3. **The page's “$50,191.55 for the pivot” is about $1,004/ha** — a third of
+   the 2005 Australian installed cost of $3,250/ha. The page now says so
+   instead of leaving the number unexamined.
 
 ## Two comparisons that are analogies, not sources
 

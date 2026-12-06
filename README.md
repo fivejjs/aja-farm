@@ -38,6 +38,7 @@ then open `http://localhost:8000/`.
 | `assets/fonts/` | Caveat (the handwriting), SIL Open Font License. |
 | `raw/source/` | The untouched originals: the three photographs and the two generated mascot sheets. Not used by the page — kept so the slices can be re-cut. |
 | `research/aja-farm-facts.md` | **Every outside number on the page, with its source link and the years it covers.** Read this before changing a fact. |
+| `research/centre-pivot-irrigation-evidence.md` | The evidence behind the pivot cards and the barley comparison: efficiency, losses on clay, capital and running costs, water-use benchmarks, salt thresholds, and the facts we could **not** verify. Same rules as the facts file. |
 | `PUBLISHING.md` | How to put it on the web and print the brochure. Read before printing. |
 
 ### The three farmers and their mascots
