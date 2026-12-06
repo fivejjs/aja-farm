@@ -37,6 +37,7 @@ then open `http://localhost:8000/`.
 | `assets/doodles/` | The little drawings: sparkle, leaf, droplet, flower, wheat, arrow, wave. |
 | `assets/fonts/` | Caveat (the handwriting), SIL Open Font License. |
 | `raw/source/` | The untouched originals: the three photographs and the two generated mascot sheets. Not used by the page — kept so the slices can be re-cut. |
+| `research/aja-farm-facts.md` | **Every outside number on the page, with its source link and the years it covers.** Read this before changing a fact. |
 | `PUBLISHING.md` | How to put it on the web and print the brochure. Read before printing. |
 
 ### The three farmers and their mascots
@@ -109,6 +110,11 @@ These are the rules that keep the site from quietly breaking.
 7. **Every section declares its print fate** with `data-panel`:
    `cover`, `inside`, `back` or `skip`, inside the matching `.panel` wrapper.
    New content defaults to `skip` so the brochure cannot grow by accident.
+8. **Every outside fact carries a source.** If a claim about Booligal, barley,
+   water, climate or price is on the page, its link and the years it covers are
+   in `research/aja-farm-facts.md`. A fact with no source does not go on the
+   page; the file has a "facts we could not verify" list for the ones that did
+   not make it.
 
 ---
 
@@ -136,8 +142,11 @@ instead of being quietly rewritten into the students' sentences.
 * The tutor checks it before publishing.
 * The card ends with a review line: `Checked with our tutor · last reviewed 2026`.
   Update the year when it is re-checked.
-* If a number changes, the card does not need editing — the page recalculates.
-  If a *claim* changes, correct the sentence and, if it is a correction of the
+* If a number changes, the site recalculates. The research notes are the
+  exception: a change in the world (a new price, a new water allocation) means
+  editing `research/aja-farm-facts.md` and then the sentence that quotes it —
+  never the sentence alone.
+* If a *claim* changes, correct the sentence and, if it is a correction of the
   original work, say so on the card.
 
 ---
