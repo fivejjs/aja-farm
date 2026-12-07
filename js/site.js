@@ -208,6 +208,25 @@
     });
   }
 
+  /* The donation button is a joke: it promises a $3,000,000 gift and answers
+     with one line. Opening it as a modal <dialog> keeps focus, Escape and the
+     close button working without any extra wiring. */
+  function wireDonate() {
+    var btn = document.getElementById("donate-btn");
+    var dialog = document.getElementById("donate-dialog");
+    if (!btn || !dialog) return;
+
+    btn.addEventListener("click", function () {
+      if (typeof dialog.showModal === "function") {
+        dialog.showModal();
+        return;
+      }
+      // Old browsers without <dialog>: the joke still has to land.
+      var joke = dialog.querySelector("h2");
+      window.alert(joke ? joke.textContent : "Sucks to be you!");
+    });
+  }
+
   function stampYear() {
     var year = document.getElementById("year");
     if (year) year.textContent = String(new Date().getFullYear());
@@ -217,6 +236,7 @@
     applyNarrators();
     buildStatement();
     wirePrint();
+    wireDonate();
     stampYear();
   }
 

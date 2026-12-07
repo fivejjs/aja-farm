@@ -727,3 +727,30 @@ tfoot .profit-row td { background: var(--pink-soft); }
     animation: none !important;
   }
 }
+
+/* -------------------------------------------------------------------------
+   Donation button and the joke it opens
+   Screen only: the print stylesheet hides .actions and .noprint, so the
+   button never lands on the printed brochure.
+   ------------------------------------------------------------------------- */
+.btn-donate { background: var(--pink); }
+
+.donate-dialog {
+  max-width: 26rem;
+  padding: 1.8rem 1.6rem 1.4rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius-card);
+  box-shadow: 6px 6px 0 rgba(62, 42, 32, .85);
+  text-align: center;
+}
+
+.donate-dialog::backdrop { background: rgba(62, 42, 32, .55); }
+
+.donate-dialog h2 {
+  font-size: clamp(1.9rem, 6vw, 2.6rem);
+  margin: 0 0 .7em;
+}
+
+.donate-dialog .btn { margin-top: .2rem; }

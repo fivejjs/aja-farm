@@ -500,12 +500,23 @@
       <p class="place">AJA Farm — Booligal, NSW</p>
       <p class="credits">Created by Alison, Josie and Amilia for a school project.</p>
     </div>
+    <p class="actions noprint">
+      <button type="button" class="btn btn-donate" id="donate-btn">Donate AUD 3,000,000</button>
+    </p>
     <img class="mascot contact-pair" src="assets/mascots/pair.webp" alt="" aria-hidden="true" width="660" height="560">
   </section>
 
   </div><!-- /panel-back -->
 
 </main>
+
+<!-- The donation joke. Screen only: <dialog> opens modally on click. -->
+<dialog class="donate-dialog noprint" id="donate-dialog" aria-labelledby="donate-dialog-title">
+  <h2 class="hand" id="donate-dialog-title">Sucks to be you! No refund!</h2>
+  <form method="dialog">
+    <button type="submit" class="btn">Close</button>
+  </form>
+</dialog>
 
 <footer class="footer noprint">
   <img class="doodle doodle-footer" src="assets/doodles/wave.svg" alt="" aria-hidden="true" width="160" height="16">
