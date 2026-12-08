@@ -729,7 +729,7 @@ tfoot .profit-row td { background: var(--pink-soft); }
 }
 
 /* -------------------------------------------------------------------------
-   Donation button and the joke it opens
+   Donation button and the thank-you note it opens
    Screen only: the print stylesheet hides .actions and .noprint, so the
    button never lands on the printed brochure.
    ------------------------------------------------------------------------- */

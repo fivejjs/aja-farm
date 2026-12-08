@@ -208,8 +208,8 @@
     });
   }
 
-  /* The donation button is a joke: it promises a $3,000,000 gift and answers
-     with one line. Opening it as a modal <dialog> keeps focus, Escape and the
+  /* The donation button is a playful ask, so it answers with a polite
+     thank-you. Opening it as a modal <dialog> keeps focus, Escape and the
      close button working without any extra wiring. */
   function wireDonate() {
     var btn = document.getElementById("donate-btn");
@@ -221,9 +221,11 @@
         dialog.showModal();
         return;
       }
-      // Old browsers without <dialog>: the joke still has to land.
-      var joke = dialog.querySelector("h2");
-      window.alert(joke ? joke.textContent : "Sucks to be you!");
+      // Old browsers without <dialog>: still deliver the thank-you.
+      var heading = dialog.querySelector("h2");
+      window.alert(
+        heading ? heading.textContent : "Thank you so much! We really appreciate your donation."
+      );
     });
   }
 
